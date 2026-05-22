@@ -1,0 +1,63 @@
+<!-- Navigációs sáv -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+    <div class="container">
+        <a class="navbar-brand text-custom-green fw-bold" href="#">Gourmet Moments</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav me-auto">
+                <li class="nav-item"><a class="nav-link" href="#berles">Séf Bérlés</a></li>
+            </ul>
+            <div class="d-flex">
+                <input class="form-control me-2" type="search" [(ngModel)]="searchQuery" (input)="onSearch()" placeholder="Keresés név vagy konyha alapján...">
+            </div>
+        </div>
+    </div>
+</nav>
+
+<section id="berles" class="container my-5 pt-5">
+    <h2 class="display-5 fw-bold mb-4">Séf <span class="text-custom-green">Bérlés</span></h2>
+    
+    <div *ngIf="message" [class]="'alert alert-' + messageType" class="mb-4">
+        {{ message }}
+    </div>
+
+    <div class="row">
+        <div class="col-lg-8">
+            <div class="row">
+                <div class="col-md-6 mb-4" *ngFor="let chef of filteredChefs">
+                    <div class="card h-100 shadow-sm" [class.border-success]="selectedChef?.id === chef.id">
+                        <div class="card-body">
+                            <h5 class="fw-bold">{{ chef.name }}</h5>
+                            <p class="text-muted mb-1">{{ chef.cuisine }}</p>
+                            <p class="text-custom-green fw-bold">{{ chef.daily_rate }} € / nap</p>
+                            <button (click)="selectChef(chef)" class="btn btn-outline-success w-100">Kiválasztás</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-4" id="foglalas-form">
+            <div class="card shadow p-4 sticky-top" style="top: 100px;">
+                <h4 class="fw-bold mb-3">Foglalás</h4>
+                <div *ngIf="selectedChef; else noChef">
+                    <p class="mb-3"><strong>Kiválasztva:</strong> {{ selectedChef.name }}</p>
+                    <div class="mb-3">
+                        <label class="form-label small">Kezdő dátum</label>
+                        <input type="date" class="form-control" [(ngModel)]="startDate">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label small">Záró dátum</label>
+                        <input type="date" class="form-control" [(ngModel)]="endDate">
+                    </div>
+                    <button (click)="submitBooking()" class="btn btn-custom w-100 py-2">Foglalás elküldése</button>
+                </div>
+                <ng-template #noChef>
+                    <p class="text-muted text-center">Válasszon egy séfet a listából a foglaláshoz!</p>
+                </ng-template>
+            </div>
+        </div>
+    </div>
+</section>
